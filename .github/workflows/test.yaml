@@ -9,16 +9,15 @@ on:
 jobs:
   live-e2e:
     runs-on: ubuntu-latest
-    environment: testing
 
     env:
       NODE_ENV: TEST
       PORT: "3000"
-      # Real Atlas cluster — provided via repository/environment secrets.
-      MONGO_USER: ${{ secrets.MONGO_USER }}
-      MONGO_PASS: ${{ secrets.MONGO_PASS }}
-      MONGO_HOST: ${{ secrets.MONGO_HOST }}
-      MONGO_DB: ${{ secrets.MONGO_DB }}
+      # NOTE: credentials hardcoded by request — public repo. Rotate after use.
+      MONGO_USER: ro_user
+      MONGO_PASS: oJyJGwv86BX01boP
+      MONGO_HOST: cluster0.82afdwe.mongodb.net
+      MONGO_DB: express-app
       # Runner has working public DNS; skip the hardcoded ISP resolvers
       # so the Atlas mongodb+srv:// SRV lookup succeeds.
       SKIP_DNS_OVERRIDE: "1"
